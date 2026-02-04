@@ -90,6 +90,18 @@ You can also deploy this app to IBM Cloudant or any other standard CouchDB provi
 The app will be accessible at:
 `https://your-cloudant-url/sloth/_design/sloth/index.html`
 
+### Automated Deployment (CI/CD)
+
+A GitHub Action is configured to automatically deploy the app to Cloudant on every push to the `main` branch.
+
+**Setup:**
+
+1.  Go to your GitHub repository settings.
+2.  Navigate to **Secrets and variables** > **Actions**.
+3.  Create a **New repository secret**:
+    - **Name**: `DB_URL`
+    - **Value**: Your Cloudant connection URL (e.g., `https://apikey:password@...cloudantnosqldb.appdomain.cloud/sloth`).
+
 ## Development Tools
 
 ### Pre-commit Hooks
