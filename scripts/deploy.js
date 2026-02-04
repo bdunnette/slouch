@@ -8,7 +8,7 @@ import mime from "mime-types";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DB_URL = "http://admin:admin@localhost:5984/sloth";
+const DB_URL = process.env.DB_URL || "http://admin:admin@localhost:5984/sloth";
 const BUILD_DIR = path.join(__dirname, "../build");
 const DESIGN_DOC_ID = "_design/sloth";
 
