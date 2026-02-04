@@ -35,12 +35,12 @@ export const store = browser ? (function() {
         get error() { return error; },
         set error(v) { error = v; }
     };
-})() as Store : { 
-	skaters: [], 
-	attendanceMap: {}, 
-	syncState: 'offline', 
-	lastChange: null, 
-	error: null 
+})() as Store : {
+	skaters: [],
+	attendanceMap: {},
+	syncState: 'offline',
+	lastChange: null,
+	error: null
 } as Store;
 
 export const getRemoteUrl = () => {
@@ -51,7 +51,7 @@ export const getRemoteUrl = () => {
 export const setRemoteUrl = async (url: string) => {
 	if (!browser) return;
 	localStorage.setItem('sloth_remote_url', url);
-	
+
 	if (currentSync) {
 		currentSync.cancel();
 		await initSync();
@@ -94,7 +94,7 @@ export const loadData = async () => {
 			startkey: 'attendance',
 			endkey: 'attendance\uffff'
 		});
-		
+
 		const map: Record<string, Attendance> = {};
 		const dateStr = todayDate();
 		attendanceRes.rows.forEach((row: any) => {
@@ -112,7 +112,7 @@ export const loadData = async () => {
 export const signIn = async (skaterId: string) => {
 	const localDB = await getDB();
 	if (!localDB) return;
-	
+
 	const dateStr = todayDate();
 	const attendance: Attendance = {
 		_id: `attendance_${dateStr}_${skaterId}`,
@@ -182,10 +182,10 @@ export const initSync = async () => {
 	}
 
 	const { default: PouchDB } = await import('pouchdb-browser');
-	
+
 	try {
 		const remoteDB = new PouchDB(remoteUrl);
-		
+
 		currentSync = localDB.sync(remoteDB, {
 			live: true,
 			retry: true
